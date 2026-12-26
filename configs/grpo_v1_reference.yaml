@@ -1,0 +1,39 @@
+# Historical settings reconstructed from chat notes; not yet run in this repository.
+experiment_name: grpo_v1_reference
+base_model: Qwen/Qwen2.5-0.5B-Instruct
+dataset: openai/gsm8k
+dataset_config: main
+seed: 42
+trainer: trl.GRPOTrainer
+training:
+  max_steps: 50
+  learning_rate: 0.00001
+  per_device_train_batch_size: 4
+  gradient_accumulation_steps: 4
+  num_generations: 4
+  max_completion_length: 512
+  temperature: 0.9
+  top_p: 0.95
+  beta: 0.0
+  epsilon: 0.2
+  loss_type: grpo
+  scale_rewards: group
+  bf16: true
+  gradient_checkpointing: true
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.0
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+reward: strict_final_answer_correctness
+notes: >-
+  Historical configuration only. The original exact training script and package
+  state were lost with the instance. Do not treat this configuration as a
+  reproduced baseline until it has been executed and verified.
